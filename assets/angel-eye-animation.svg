@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Angel Eye - hệ thống phát hiện trẻ em bị bỏ quên trong ô tô">
+<style>
+  .font { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 54px; font-weight: 800; fill: #ffffff; letter-spacing: 2px; }
+  .subtitle { font-size: 19px; fill: #bcd3f5; }
+  .label { font-size: 15px; fill: #dbeafe; font-weight: 600; }
+  .small { font-size: 14px; fill: #93b4e0; }
+  .panel-title { font-size: 15px; font-weight: 700; fill: #93b4e0; letter-spacing: 2px; }
+  .temp { font-size: 44px; font-weight: 800; fill: #ffffff; }
+  .stage { font-size: 17px; font-weight: 700; fill: #e2e8f0; }
+  .chip { font-size: 15px; font-weight: 600; fill: #dbeafe; }
+  .tagline { font-size: 20px; font-weight: 700; fill: #6ee7b7; }
+
+  @keyframes radarPulse {
+    0% { transform: scale(0.25); opacity: 0.9; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .radar-ring { fill: none; stroke: #22d3ee; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: radarPulse 2.4s ease-out infinite; }
+  .radar-ring.d1 { animation-delay: 0.8s; }
+  .radar-ring.d2 { animation-delay: 1.6s; }
+
+  @keyframes breatheDash { to { stroke-dashoffset: -120; } }
+  .breath { fill: none; stroke: #34d399; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 120; animation: breatheDash 3s linear infinite; }
+
+  @keyframes sunSpin { to { transform: rotate(360deg); } }
+  .sun-rays { transform-box: fill-box; transform-origin: center; animation: sunSpin 26s linear infinite; }
+
+  @keyframes heatWave {
+    0%, 100% { opacity: 0.15; transform: translateY(0); }
+    50% { opacity: 0.75; transform: translateY(-8px); }
+  }
+  .heat { fill: none; stroke: #fbbf24; stroke-width: 3; stroke-linecap: round; animation: heatWave 2.2s ease-in-out infinite; }
+  .heat.d1 { animation-delay: 0.5s; }
+  .heat.d2 { animation-delay: 1s; }
+
+  @keyframes tempFill {
+    0%, 12% { transform: scaleY(0.35); fill: #34d399; }
+    32% { transform: scaleY(0.58); fill: #fbbf24; }
+    55%, 66% { transform: scaleY(0.92); fill: #ef4444; }
+    80%, 92% { transform: scaleY(0.45); fill: #34d399; }
+    100% { transform: scaleY(0.35); fill: #34d399; }
+  }
+  .temp-fill { transform-box: fill-box; transform-origin: 50% 100%; animation: tempFill 12s ease-in-out infinite; }
+
+  @keyframes temp28 { 0%, 20% { opacity: 1; } 30%, 88% { opacity: 0; } 96%, 100% { opacity: 1; } }
+  @keyframes temp35 { 0%, 24% { opacity: 0; } 34%, 48% { opacity: 1; } 58%, 100% { opacity: 0; } }
+  @keyframes temp42 { 0%, 50% { opacity: 0; } 60%, 70% { opacity: 1; } 80%, 100% { opacity: 0; } }
+  @keyframes temp31 { 0%, 74% { opacity: 0; } 82%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+  .t28 { animation: temp28 12s ease-in-out infinite; }
+  .t35 { animation: temp35 12s ease-in-out infinite; }
+  .t42 { animation: temp42 12s ease-in-out infinite; }
+  .t31 { animation: temp31 12s ease-in-out infinite; }
+
+  @keyframes stage1 { 0%, 22% { opacity: 0; } 30%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes stage2 { 0%, 44% { opacity: 0; } 52%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes stage3 { 0%, 64% { opacity: 0; } 72%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .glow1 { animation: stage1 12s ease-in-out infinite; }
+  .glow2 { animation: stage2 12s ease-in-out infinite; }
+  .glow3 { animation: stage3 12s ease-in-out infinite; }
+
+  @keyframes phoneIn {
+    0%, 24% { opacity: 0; transform: translateY(24px); }
+    32%, 88% { opacity: 1; transform: translateY(0); }
+    96%, 100% { opacity: 0; transform: translateY(24px); }
+  }
+  .phone { animation: phoneIn 12s ease-in-out infinite; }
+
+  @keyframes hornFlash {
+    0%, 48% { opacity: 0; }
+    52%, 56%, 60%, 64% { opacity: 0.95; }
+    54%, 58%, 62%, 68%, 100% { opacity: 0; }
+  }
+  .horn { fill: none; stroke: #fbbf24; stroke-width: 4; stroke-linecap: round; animation: hornFlash 12s ease-in-out infinite; }
+  .headlight { animation: hornFlash 12s ease-in-out infinite; }
+
+  @keyframes windowOpen {
+    0%, 66% { opacity: 0; }
+    76%, 90% { opacity: 0.55; }
+    98%, 100% { opacity: 0; }
+  }
+  .window-open { animation: windowOpen 12s ease-in-out infinite; }
+
+  @keyframes safeBadge {
+    0%, 70% { opacity: 0; transform: scale(0.4); }
+    78%, 90% { opacity: 1; transform: scale(1); }
+    97%, 100% { opacity: 0; transform: scale(0.4); }
+  }
+  .safe { transform-box: fill-box; transform-origin: center; animation: safeBadge 12s ease-in-out infinite; }
+
+  @keyframes taglineIn {
+    0%, 72% { opacity: 0; }
+    80%, 92% { opacity: 1; }
+    98%, 100% { opacity: 0; }
+  }
+  .tagline-anim { animation: taglineIn 12s ease-in-out infinite; }
+
+  @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .blink { animation: blinkDot 1.2s ease-in-out infinite; }
+</style>
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b1226"/>
+    <stop offset="0.55" stop-color="#10234a"/>
+    <stop offset="1" stop-color="#0a2e3f"/>
+  </linearGradient>
+  <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3b82f6"/>
+    <stop offset="1" stop-color="#1d4ed8"/>
+  </linearGradient>
+  <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fde68a" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g fill="#ffffff" opacity="0.35">
+  <circle cx="90" cy="180" r="2"/><circle cx="240" cy="120" r="1.6"/><circle cx="420" cy="90" r="2"/>
+  <circle cx="640" cy="140" r="1.6"/><circle cx="760" cy="80" r="2"/><circle cx="1120" cy="90" r="1.8"/>
+  <circle cx="1020" cy="140" r="1.5"/><circle cx="60" cy="300" r="1.6"/><circle cx="1150" cy="300" r="1.6"/>
+</g>
+
+<!-- Title -->
+<text x="60" y="82" class="font title">ANGEL EYE</text>
+<text x="62" y="116" class="font subtitle">Phát hiện &amp; bảo vệ trẻ em, thú cưng bị bỏ quên trong ô tô</text>
+<circle cx="66" cy="146" r="6" fill="#34d399" class="blink"/>
+<text x="82" y="152" class="font small">Đang giám sát cabin · radar 60GHz · AI tại biên</text>
+
+<!-- Sun -->
+<circle cx="792" cy="108" r="62" fill="url(#sunGlow)"/>
+<g class="sun-rays" stroke="#fbbf24" stroke-width="5" stroke-linecap="round">
+  <line x1="792" y1="52" x2="792" y2="66"/><line x1="792" y1="150" x2="792" y2="164"/>
+  <line x1="736" y1="108" x2="750" y2="108"/><line x1="834" y1="108" x2="848" y2="108"/>
+  <line x1="752" y1="68" x2="762" y2="78"/><line x1="822" y1="138" x2="832" y2="148"/>
+  <line x1="832" y1="68" x2="822" y2="78"/><line x1="762" y1="138" x2="752" y2="148"/>
+</g>
+<circle cx="792" cy="108" r="30" fill="#fbbf24"/>
+<path class="heat" d="M700 210 q8 -16 0 -32 q-8 -16 0 -32"/>
+<path class="heat d1" d="M745 218 q8 -16 0 -32 q-8 -16 0 -32"/>
+<path class="heat d2" d="M655 218 q8 -16 0 -32 q-8 -16 0 -32"/>
+
+<!-- Ground -->
+<ellipse cx="510" cy="512" rx="380" ry="20" fill="#000000" opacity="0.35"/>
+<line x1="60" y1="508" x2="850" y2="508" stroke="#2b4a7a" stroke-width="3" stroke-linecap="round"/>
+
+<!-- Car -->
+<path d="M175 448 L182 392 Q186 368 220 364 L330 358 Q390 292 480 286 L640 286 Q725 290 775 356 L812 362 Q842 368 844 398 L844 448 Q844 462 828 462 L762 462 A58 58 0 0 0 646 462 L424 462 A58 58 0 0 0 308 462 L190 462 Q175 462 175 448 Z" fill="url(#carBody)"/>
+<path d="M352 356 Q405 302 482 298 L632 298 Q700 302 742 356 Z" fill="#7dd3fc" opacity="0.28"/>
+<line x1="560" y1="298" x2="560" y2="356" stroke="#0b1226" stroke-width="7" opacity="0.55"/>
+<path class="window-open" opacity="0" d="M352 356 Q405 302 482 298 L632 298 Q700 302 742 356 Z" fill="#0b1226"/>
+<rect x="205" y="398" width="46" height="13" rx="6" fill="#f87171"/>
+<ellipse class="headlight" opacity="0" cx="828" cy="402" rx="17" ry="11" fill="#fde68a"/>
+<path class="horn" opacity="0" d="M862 378 q20 24 0 48"/>
+<path class="horn" opacity="0" d="M884 362 q30 40 0 80"/>
+<rect x="520" y="386" width="42" height="9" rx="4.5" fill="#0b1226" opacity="0.5"/>
+<rect x="640" y="386" width="42" height="9" rx="4.5" fill="#0b1226" opacity="0.5"/>
+
+<!-- Child seat + baby -->
+<rect x="402" y="316" width="58" height="46" rx="12" fill="#f59e0b"/>
+<rect x="402" y="350" width="72" height="14" rx="7" fill="#d97706"/>
+<circle cx="433" cy="324" r="14" fill="#fde68a"/>
+<path d="M418 352 q15 -16 30 0 l0 8 l-30 0 Z" fill="#38bdf8"/>
+<path class="breath" d="M392 300 l18 0 l8 -12 l12 24 l8 -12 l34 0"/>
+<text x="300" y="282" class="font label">Trẻ đang ngủ</text>
+<line x1="398" y1="278" x2="424" y2="308" stroke="#93b4e0" stroke-width="2"/>
+
+<!-- Radar sensor -->
+<circle cx="560" cy="304" r="30" class="radar-ring"/>
+<circle cx="560" cy="304" r="30" class="radar-ring d1"/>
+<circle cx="560" cy="304" r="30" class="radar-ring d2"/>
+<circle cx="560" cy="304" r="8" fill="#22d3ee"/>
+<circle cx="560" cy="304" r="15" fill="#22d3ee" opacity="0.25"/>
+<text x="545" y="272" text-anchor="end" class="font label">Radar bắt nhịp thở</text>
+
+<!-- Wheels -->
+<g>
+  <circle cx="366" cy="462" r="41" fill="#0f172a" stroke="#334155" stroke-width="5"/>
+  <circle cx="366" cy="462" r="17" fill="#94a3b8"/>
+  <circle cx="704" cy="462" r="41" fill="#0f172a" stroke="#334155" stroke-width="5"/>
+  <circle cx="704" cy="462" r="17" fill="#94a3b8"/>
+</g>
+
+<!-- Safe badge -->
+<g class="safe" opacity="0">
+  <circle cx="768" cy="300" r="27" fill="#059669"/>
+  <path d="M754 300 l10 10 l20 -20" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="60" y="548" class="font tagline tagline-anim" opacity="0">Đã an toàn — không đứa trẻ nào bị bỏ lại phía sau</text>
+
+<!-- Right panel: temperature -->
+<rect x="880" y="168" width="280" height="196" rx="18" fill="#ffffff" opacity="0.06"/>
+<rect x="880" y="168" width="280" height="196" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.16"/>
+<text x="908" y="202" class="font panel-title">NHIỆT ĐỘ CABIN</text>
+<rect x="922" y="222" width="24" height="104" rx="12" fill="#1e293b"/>
+<rect class="temp-fill" fill="#34d399" x="922" y="222" width="24" height="104" rx="12"/>
+<circle cx="934" cy="338" r="17" fill="#1e293b"/>
+<g class="font temp">
+  <text x="972" y="292" class="t28">28°C</text>
+  <text x="972" y="292" class="t35" opacity="0">35°C</text>
+  <text x="972" y="292" class="t42" opacity="0">42°C</text>
+  <text x="972" y="292" class="t31" opacity="0">31°C</text>
+</g>
+<text x="974" y="322" class="font small">Ngưỡng giải cứu: 35°C</text>
+
+<!-- Right panel: stages -->
+<rect x="880" y="382" width="280" height="150" rx="18" fill="#ffffff" opacity="0.06"/>
+<rect x="880" y="382" width="280" height="150" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.16"/>
+<text x="908" y="414" class="font panel-title">THANG LEO THANG</text>
+<g class="font stage">
+  <rect x="904" y="428" width="232" height="28" rx="14" fill="#1e293b"/>
+  <rect class="glow1" opacity="0" x="904" y="428" width="232" height="28" rx="14" fill="#2563eb"/>
+  <text x="924" y="448">1 · Nhắc chủ xe</text>
+  <rect x="904" y="462" width="232" height="28" rx="14" fill="#1e293b"/>
+  <rect class="glow2" opacity="0" x="904" y="462" width="232" height="28" rx="14" fill="#d97706"/>
+  <text x="924" y="482">2 · Cảnh báo tại xe</text>
+  <rect x="904" y="496" width="232" height="28" rx="14" fill="#1e293b"/>
+  <rect class="glow3" opacity="0" x="904" y="496" width="232" height="28" rx="14" fill="#dc2626"/>
+  <text x="924" y="516">3 · Giải cứu chủ động</text>
+</g>
+
+<!-- Phone notification -->
+<g class="phone" opacity="0">
+  <rect x="880" y="546" width="280" height="62" rx="16" fill="#f8fafc"/>
+  <circle cx="912" cy="577" r="15" fill="#dc2626"/>
+  <text x="906" y="585" class="font" font-size="18" font-weight="800" fill="#ffffff">!</text>
+  <text x="938" y="572" class="font" font-size="16" font-weight="700" fill="#0f172a">Angel Eye cảnh báo</text>
+  <text x="938" y="594" class="font" font-size="14" fill="#475569">Phát hiện trẻ trong xe · ghế sau</text>
+</g>
+
+<!-- Bottom chips -->
+<g class="font chip">
+  <rect x="60" y="572" width="196" height="36" rx="18" fill="#ffffff" opacity="0.08"/>
+  <text x="82" y="596">Radar mmWave 60GHz</text>
+  <rect x="272" y="572" width="178" height="36" rx="18" fill="#ffffff" opacity="0.08"/>
+  <text x="294" y="596">AI âm thanh tại biên</text>
+  <rect x="466" y="572" width="186" height="36" rx="18" fill="#ffffff" opacity="0.08"/>
+  <text x="488" y="596">CO2 xác nhận chéo</text>
+  <rect x="668" y="572" width="168" height="36" rx="18" fill="#ffffff" opacity="0.08"/>
+  <text x="690" y="596">Log chuỗi băm</text>
+</g>
+</svg>

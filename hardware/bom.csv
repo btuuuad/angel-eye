@@ -1,0 +1,6 @@
+item,part,role,price_vnd_ref,qty
+Radar,Seeed MR60BHA2 kit (XIAO ESP32-C6),Presence + breathing + heart rate,650000,1
+MCU,ESP32-S3 DevKit,Fusion + TinyML audio + Wi-Fi/BLE,250000,1
+Environment,SCD40 module,CO2 + temperature + humidity,550000,1
+Audio,INMP441 I2S microphone,Cry/bark classification on-device,60000,1
+Misc,Power + backup battery + enclosure + mock cabin,Power and testing,300000,1

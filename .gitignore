@@ -1,0 +1,24 @@
+# PlatformIO / ESP-IDF
+firmware/.pio/
+firmware/build/
+*.elf
+*.bin
+*.map
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit credentials
+.env
+*.key
+secrets.h
