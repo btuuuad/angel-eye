@@ -17,7 +17,7 @@ lặng, đồng thời chống báo động giả do vật vô tri. Khi xác nh�
 xe, cảnh báo tại xe, tới giải cứu chủ động với điều kiện an toàn chặt chẽ, và ghi lại toàn bộ
 sự kiện bằng log chuỗi băm không thể sửa.
 
-> Tác giả: **Chu Anh Tú** — sinh viên ngành Automotive Software, Đại học Điện lực.
+> Tác giả: **Chu Anh Tú** — sinh viên Công nghệ ô tô, Đại học Điện lực, định hướng phần mềm ô tô, AUTOSAR và AI nhúng trên chip.
 > Trạng thái: giai đoạn prototype (M1). Mọi ngưỡng trong tài liệu là mục tiêu thiết kế,
 > sẽ được hiệu chỉnh bằng số liệu đo thật.
 
