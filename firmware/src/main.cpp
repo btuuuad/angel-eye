@@ -1,51 +1,80 @@
-// ANGEL-EYE VMAX — firmware khung (M1)
-// Máy trạng thái: NORMAL -> PARKED_MONITOR -> SUSPECT -> CONFIRMED -> EMERGENCY -> RESOLVED
-// TODO(M1): đọc radar MR60BHA2 qua UART (hiện diện, nhịp thở, nhịp tim)
-// TODO(M2): SCD40 (CO2/nhiệt/ẩm) + TinyML âm thanh + điểm tin cậy
-// TODO(M3): thang leo thang, thông báo điện thoại, log chuỗi băm
-// TODO(M4): ngủ sâu + duty cycle, đo dòng chờ
-
+// ANGEL-EYE VMAX — firmware M1 (bản thử)
+// Hệ thống giám sát sự sống trong cabin xe đỗ:
+// radar mmWave (nhịp thở xuyên chăn) + AI âm thanh (M2) + CO2/nhiệt độ,
+// hợp nhất điểm tin cậy, thang cảnh báo 3 nấc, log chuỗi băm,
+// nguồn pin mặt trời + LiFePO4 độc lập, không dùng ắc quy xe.
+//
+// Mặc định ANGEL_EYE_SIMULATION=1: chạy giả lập, không cần phần cứng,
+// in log ra Serial để kiểm chứng logic. Đặt =0 khi nối radar thật.
 #include <Arduino.h>
 #include "config.h"
+#include "types.h"
+#include "radar.h"
+#include "sensors.h"
+#include "fusion.h"
+#include "alert.h"
+#include "power.h"
+#include "event_log.h"
 
-enum class State { NORMAL, PARKED_MONITOR, SUSPECT, CONFIRMED, EMERGENCY, RESOLVED };
-
-static State state = State::PARKED_MONITOR;
-static float confidence = 0.0f;      // điểm tin cậy fusion, 0..1
-static float cabinTempC = 25.0f;     // TODO(M2): đọc từ SCD40
-
-static void setState(State next) {
-  if (next == state) return;
-  Serial.printf("[state] %d -> %d\n", (int)state, (int)next);
-  state = next;
-  // TODO(M3): ghi log chuỗi băm cho mọi chuyển trạng thái
-}
+#if ANGEL_EYE_SIMULATION
+static SimulatedRadar radar;
+#else
+static Ld2410Radar radar(Serial1);
+#endif
+static SimulatedEnvSensor envSensor;  // M2: thay bằng SCD40 thật
+static AlertMachine alertMachine;
+static PowerManager power;
+static EventLog eventLog;
+static AlertState lastState = AlertState::MONITOR;
+static float co2Baseline = 450.0f;
 
 void setup() {
   Serial.begin(115200);
-  Serial.println("ANGEL-EYE VMAX boot");
-  // TODO(M1): khởi tạo UART radar; TODO(M2): I2C SCD40, I2S micro
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_LED_STATUS, OUTPUT);
+  radar.begin();
+  envSensor.begin();
+  power.begin();
+  eventLog.append(millis(), "BOOT");
+  Serial.printf("ANGEL-EYE VMAX boot | simulation=%d | pin=%.2fV\n",
+                ANGEL_EYE_SIMULATION, power.batteryVoltage());
 }
 
 void loop() {
-  // TODO(M1): cập nhật confidence từ radar; TODO(M2): cộng trọng số audio + CO2
-  switch (state) {
-    case State::PARKED_MONITOR:
-      if (confidence >= CONFIDENCE_SUSPECT) setState(State::SUSPECT);
-      break;
-    case State::SUSPECT:
-      if (confidence >= CONFIDENCE_CONFIRMED) setState(State::CONFIRMED);
-      else if (confidence < CONFIDENCE_SUSPECT / 2) setState(State::PARKED_MONITOR);
-      break;
-    case State::CONFIRMED:
-      // TODO(M3): leo thang mức 1 -> 2 -> 3 theo thời gian và nhiệt độ
-      if (cabinTempC >= TEMP_LEVEL3) setState(State::EMERGENCY);
-      break;
-    case State::EMERGENCY:
-      // TODO(M3): thông gió, mở khóa có điều kiện, gọi cứu hộ
-      break;
-    default:
-      break;
+  uint32_t now = millis();
+  RadarReading rr = radar.poll(now);
+  EnvReading er = envSensor.poll(now);
+
+  Evidence ev;
+  ev.radar = rr.confidence;
+  ev.audio = 0.0f;  // M2: TinyML phân loại khóc/sủa/kêu cứu
+  ev.env = envEvidence(er, co2Baseline);
+  float confidence = fuseConfidence(ev);
+
+  bool ownerAck = false;  // M3: nút bấm/app điện thoại xác nhận
+  AlertState st = alertMachine.update(confidence, er.tempC, ownerAck, now);
+  if (st != lastState) {
+    char buf[96];
+    snprintf(buf, sizeof(buf), "STATE %s->%s conf=%.2f temp=%.1f",
+             alertStateName(lastState), alertStateName(st), confidence, er.tempC);
+    std::string hash = eventLog.append(now, buf);
+    Serial.printf("[%lu ms] %s | log#%lu %.12s...\n", now, buf,
+                  (unsigned long)eventLog.count(), hash.c_str());
+    lastState = st;
   }
-  delay(100);
+
+  digitalWrite(PIN_LED_STATUS, st == AlertState::MONITOR ? LOW : HIGH);
+  digitalWrite(PIN_BUZZER, st >= AlertState::LEVEL2 && st != AlertState::RESOLVED ? HIGH : LOW);
+  if (power.batteryLow()) Serial.println("[power] Pin LiFePO4 yếu — báo chủ xe nạp/kiểm tra tấm pin mặt trời");
+
+  Serial.printf("radar=%.2f env=%.2f conf=%.2f temp=%.1fC co2=%.0fppm state=%s\n",
+                ev.radar, ev.env, confidence, er.tempC, er.co2Ppm, alertStateName(st));
+
+#if ANGEL_EYE_SIMULATION
+  delay(1000);  // giả lập: in mỗi giây cho dễ xem leo thang
+#else
+  // Xe đỗ: quét xong ngủ sâu tới chu kỳ kế tiếp để tiết kiệm điện.
+  if (st == AlertState::MONITOR) power.sleepUntilNextScan(SCAN_PERIOD_MS - SCAN_DURATION_MS);
+  else delay(1000);  // đang nghi ngờ/cảnh báo: thức liên tục
+#endif
 }

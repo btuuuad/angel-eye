@@ -4,7 +4,7 @@
 
 **ANGEL-EYE VMAX** — hệ thống giám sát sự sống trong cabin xe đỗ: trẻ em, thú cưng bị bỏ quên, người lớn ngủ/ngất và người già, người bệnh trong xe đóng kín.
 
-![Status](https://img.shields.io/badge/status-prototype%20planning-orange)
+![Status](https://img.shields.io/badge/status-prototype%20M1%20firmware-orange)
 ![Platform](https://img.shields.io/badge/platform-ESP32--S3-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -65,6 +65,22 @@ flowchart LR
 - [ ] **M4 — Điện năng:** đo công suất quét/ngủ, tối ưu chu kỳ quét, pin mặt trời + LiFePO4 trên xe thật
 
 Chi tiết: [docs/roadmap.md](docs/roadmap.md)
+
+## Firmware M1 (code thật)
+
+Thư mục [`firmware/`](firmware/) chứa firmware C++ modular cho ESP32-S3
+(PlatformIO): radar qua giao diện trừu tượng (giả lập + driver UART
+HLK-LD2410C/D, sẵn sàng thay MR60BHA2), cảm biến môi trường SCD40 (M1 giả lập),
+hợp nhất điểm tin cậy 3 nguồn, máy trạng thái thang cảnh báo 3 nấc,
+quản lý nguồn pin mặt trời + LiFePO4 (quét chu kỳ, ngủ sâu, báo pin yếu)
+và log chuỗi băm SHA-256.
+
+Mặc định chạy **giả lập không cần phần cứng** (`ANGEL_EYE_SIMULATION=1`):
+nạp lên ESP32-S3 hoặc xem log Serial để thấy điểm tin cậy tăng và thang
+cảnh báo leo nấc theo kịch bản trẻ ngủ phủ chăn. Logic lõi đã qua test
+trên host (fusion, thang cảnh báo, SHA-256 đúng vector chuẩn); chưa đo
+trên phần cứng thật — chi tiết build, nối dây và giới hạn ở
+[`firmware/README.md`](firmware/README.md).
 
 ## Cấu trúc thư mục
 
