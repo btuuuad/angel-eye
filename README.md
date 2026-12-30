@@ -97,6 +97,7 @@ angel-eye/
 ## Tài liệu
 
 - [Tài liệu dự án chi tiết (cập nhật 30/12/2026)](docs/du-an-chi-tiet.md)
+- [Tính nguồn điện: pin lưu trữ riêng có đủ không nếu bỏ pin mặt trời khỏi lõi?](docs/tinh-nguon-dien.md) — bảng tính ước tính thiết kế (chờ đo M1/M4); dự án đang cân nhắc hạ pin mặt trời khỏi lõi, chưa chốt hướng nguồn chính
 - [Đề xuất dự án đầy đủ](docs/proposal.md)
 - [Kiến trúc hệ thống](docs/architecture.md)
 - [Lộ trình phát triển](docs/roadmap.md)
